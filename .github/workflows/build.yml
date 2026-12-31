@@ -6,6 +6,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - run: unzip -o capeforge-source.zip
+      - run: sed -i 's/player\.drop(saved, false)/player.level().addFreshEntity(new net.minecraft.world.entity.item.ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), saved))/' src/main/java/dev/capeforge/HeroLogic.java
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
